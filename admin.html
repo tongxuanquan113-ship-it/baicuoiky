@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClinicCare - Quản lý lịch hẹn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo"><i>✚</i>ClinicCare</div>
+  <nav><a href="index.html">Đặt lịch khám</a><a href="admin.html" class="active">Quản lý lịch hẹn</a></nav>
+</header>
+<section class="hero"><h2>Quản lý lịch hẹn</h2><p>Tra cứu, sắp xếp và cập nhật trạng thái các lịch hẹn của bệnh nhân.</p></section>
+<main>
+  <section class="card">
+    <h2 class="card-title">Danh sách lịch hẹn</h2>
+    <div class="stats">
+      <div class="stat"><b id="st-all">0</b><small>Tổng lịch hẹn</small></div>
+      <div class="stat s-pending"><b id="st-pending">0</b><small>Chờ xác nhận</small></div>
+      <div class="stat s-confirmed"><b id="st-confirmed">0</b><small>Đã xác nhận</small></div>
+      <div class="stat s-cancelled"><b id="st-cancelled">0</b><small>Đã hủy</small></div>
+    </div>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="🔍 Tìm theo số điện thoại hoặc mã lịch hẹn...">
+      <select id="sort">
+        <option value="asc">Ngày khám: Tăng dần</option>
+        <option value="desc">Ngày khám: Giảm dần</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Mã lịch hẹn</th><th>Họ tên</th><th>Giới tính</th><th>Số điện thoại</th><th>Khoa</th><th>Ngày giờ khám</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer>© ClinicCare – Hệ thống đặt lịch khám bệnh</footer>
+<script src="app.js"></script>
+</body>
+</html>

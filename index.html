@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClinicCare - Đặt lịch khám</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo"><i>✚</i>ClinicCare</div>
+  <nav><a href="index.html" class="active">Đặt lịch khám</a><a href="admin.html">Quản lý lịch hẹn</a></nav>
+</header>
+<section class="hero"><h2>Đặt lịch khám nhanh chóng</h2><p>Điền thông tin bên dưới, chọn khoa và khung giờ phù hợp. Chúng tôi sẽ gửi mã lịch hẹn ngay sau khi bạn đặt.</p></section>
+<main>
+  <section class="card">
+    <h2 class="card-title">Thông tin đặt lịch</h2>
+    <form id="bookingForm" novalidate>
+      <div class="grid">
+        <div class="full"><label for="fullname">Họ và tên (theo giấy tờ tùy thân):<span>*</span></label>
+          <input id="fullname" type="text" placeholder="Nhập họ và tên"><div class="error" id="err-fullname"></div></div>
+        <div><label for="dob">Ngày sinh:<span>*</span></label>
+          <input id="dob" type="date"><div class="error" id="err-dob"></div></div>
+        <div><label>Giới tính:<span>*</span></label>
+          <div class="radio-group" id="gender">
+            <label class="radio"><input type="radio" name="gender" value="Nam"> Nam</label>
+            <label class="radio"><input type="radio" name="gender" value="Nữ"> Nữ</label>
+          </div><div class="error" id="err-gender"></div></div>
+        <div><label for="phone">Số điện thoại:<span>*</span></label>
+          <input id="phone" type="tel" placeholder="Nhập số điện thoại" maxlength="10"><div class="error" id="err-phone"></div></div>
+        <div><label for="email">Email:<span>*</span></label>
+          <input id="email" type="email" placeholder="Nhập email"><div class="error" id="err-email"></div></div>
+        <div><label for="dept">Khoa khám:<span>*</span></label>
+          <select id="dept"><option value="">-- Chọn khoa --</option>
+            <option>Nội</option><option>Ngoại</option><option>Nhi</option><option>Răng Hàm Mặt</option></select>
+          <div class="error" id="err-dept"></div></div>
+        <div><label for="date">Ngày khám:<span>*</span></label>
+          <input id="date" type="date"><div class="error" id="err-date"></div></div>
+        <div class="full"><label for="slot">Khung giờ khám:<span>*</span></label>
+          <select id="slot"><option value="">-- Chọn khung giờ --</option>
+            <option value="Sáng: 08:00 - 11:30">Sáng: 08:00 - 11:30</option>
+            <option value="Chiều: 13:30 - 17:00">Chiều: 13:30 - 17:00</option></select>
+          <div class="error" id="err-slot"></div></div>
+        <div class="full"><label for="symptoms">Triệu chứng bệnh:<span>*</span></label>
+          <textarea id="symptoms" rows="4" placeholder="Mô tả triệu chứng của bạn..."></textarea>
+          <div class="error" id="err-symptoms"></div></div>
+        <div class="full"><button type="submit">📅 Đặt lịch ngay</button></div>
+      </div>
+    </form>
+  </section>
+</main>
+<footer>© ClinicCare – Hệ thống đặt lịch khám bệnh</footer>
+
+<div class="overlay" id="modal">
+  <div class="modal">
+    <div class="icon">✔</div>
+    <h3>Đặt lịch thành công!</h3>
+    <p>Mã lịch hẹn của bạn:</p>
+    <span class="code" id="modalCode"></span>
+    <button id="closeModal">Đóng</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
